@@ -46,27 +46,50 @@ function saveDayReports(reports) {
 }
 
 function seedDemoTasks() {
-    if (localStorage.getItem(STORAGE.tasks)) return;
+    // Force update for this session to show new tasks
+    if (localStorage.getItem('pa_tasks_v2_updated')) {
+        if (localStorage.getItem(STORAGE.tasks)) return;
+    }
+    localStorage.setItem('pa_tasks_v2_updated', 'true');
+    localStorage.removeItem(STORAGE.tasks); // Clear old tasks to show the new rich list
 
     const user = JSON.parse(localStorage.getItem(STORAGE.user));
     const userEmail = user ? user.email : 'ziad@gmail.com';
 
     const tasks = [
-        // مهام اليوم (14 مايو)
-        { id: uid(), title: 'تصميم هوية بصرية لشركة العقارات', description: 'إنشاء الشعار واختيار الألوان الرسمية للمشروع الجديد.', dueDate: 'اليوم', priority: 'high', type: 'normal', status: 'not_started', employeeEmail: userEmail },
-        { id: uid(), title: 'تجهيز تصاميم السوشيال ميديا', description: 'تصميم بوستات انستجرام وفيسبوك للحملة الأسبوعية.', dueDate: 'اليوم', priority: 'medium', type: 'normal', status: 'progress', employeeEmail: userEmail },
-        { id: uid(), title: 'مراجعة الكود النهائي للنظام', description: 'التأكد من خلو النظام من الأخطاء التقنية قبل عملية التسليم.', dueDate: 'اليوم', priority: 'high', type: 'urgent', status: 'not_started', employeeEmail: userEmail },
-        { id: uid(), title: 'اجتماع تنسيقي مع الفريق الإبداعي', description: 'مناقشة خطة العمل للأسبوع القادم وتوزيع المهام الجديدة.', dueDate: 'اليوم', priority: 'medium', type: 'normal', status: 'not_started', employeeEmail: userEmail },
+        // مهام اليوم (15 مايو)
+        { id: uid(), title: 'تصميم واجهة المستخدم للوحة التحكم', description: 'بدء العمل على النماذج الأولية لصفحة الإحصائيات الجديدة.', dueDate: 'اليوم', priority: 'high', type: 'normal', status: 'not_started', employeeEmail: userEmail },
+        { id: uid(), title: 'تحسين أداء الصور في الموقع', description: 'تحويل كافة الصور إلى صيغة WebP لتقليل حجم التحميل.', dueDate: 'اليوم', priority: 'medium', type: 'normal', status: 'progress', employeeEmail: userEmail },
+        { id: uid(), title: 'كتابة محتوى البروفايل التقني', description: 'إعداد النص النهائي لخدمات التطوير البرمجي.', dueDate: 'اليوم', priority: 'high', type: 'urgent', status: 'not_started', employeeEmail: userEmail },
+        { id: uid(), title: 'مراجعة أمان قاعدة البيانات', description: 'التأكد من تشفير كافة البيانات الحساسة للمستخدمين.', dueDate: 'اليوم', priority: 'high', type: 'urgent', status: 'not_started', employeeEmail: userEmail },
+
+        // مهام أمس (14 مايو)
+        { id: uid(), title: 'تصميم هوية بصرية لشركة العقارات', description: 'إنشاء الشعار واختيار الألوان الرسمية للمشروع الجديد.', dueDate: '14 مايو 2026', priority: 'high', type: 'normal', status: 'done', employeeEmail: userEmail },
+        { id: uid(), title: 'تجهيز تصاميم السوشيال ميديا', description: 'تصميم بوستات انستجرام وفيسبوك للحملة الأسبوعية.', dueDate: '14 مايو 2026', priority: 'medium', type: 'normal', status: 'done', employeeEmail: userEmail },
+        { id: uid(), title: 'مراجعة الكود النهائي للنظام', description: 'التأكد من خلو النظام من الأخطاء التقنية قبل عملية التسليم.', dueDate: '14 مايو 2026', priority: 'high', type: 'urgent', status: 'done', employeeEmail: userEmail },
+        { id: uid(), title: 'اجتماع تنسيقي مع الفريق الإبداعي', description: 'مناقشة خطة العمل للأسبوع القادم وتوزيع المهام الجديدة.', dueDate: '14 مايو 2026', priority: 'medium', type: 'normal', status: 'done', employeeEmail: userEmail },
         
-        // مهام أمس (13 مايو)
-        { id: uid(), title: 'تعديل واجهة تطبيق الموبايل', description: 'تغيير حجم الأيقونات في صفحة الدخول.', dueDate: 'أمس', priority: 'medium', type: 'normal', status: 'done', employeeEmail: userEmail },
-        { id: uid(), title: 'اجتماع العصف الذهني للمشروع', description: 'مناقشة أفكار حملة رمضان القادمة.', dueDate: 'أمس', priority: 'high', type: 'normal', status: 'done', employeeEmail: userEmail },
-        { id: uid(), title: 'كتابة محتوى المدونة الأسبوعي', description: 'إعداد مقال عن اتجاهات التصميم في 2026.', dueDate: 'أمس', priority: 'low', type: 'normal', status: 'done', employeeEmail: userEmail },
+        // مهام 13 مايو
+        { id: uid(), title: 'تعديل واجهة تطبيق الموبايل', description: 'تغيير حجم الأيقونات في صفحة الدخول.', dueDate: '13 مايو 2026', priority: 'medium', type: 'normal', status: 'done', employeeEmail: userEmail },
+        { id: uid(), title: 'اجتماع العصف الذهني للمشروع', description: 'مناقشة أفكار حملة رمضان القادمة.', dueDate: '13 مايو 2026', priority: 'high', type: 'normal', status: 'done', employeeEmail: userEmail },
+        { id: uid(), title: 'كتابة محتوى المدونة الأسبوعي', description: 'إعداد مقال عن اتجاهات التصميم في 2026.', dueDate: '13 مايو 2026', priority: 'low', type: 'normal', status: 'done', employeeEmail: userEmail },
+        { id: uid(), title: 'تنسيق تقرير الأداء الشهري', description: 'تجميع البيانات من كافة الأقسام وإعداد العرض التقديمي.', dueDate: '13 مايو 2026', priority: 'medium', type: 'normal', status: 'done', employeeEmail: userEmail },
 
         // مهام 12 مايو
         { id: uid(), title: 'تحليل المنافسين لوكالة الدعاية', description: 'دراسة نقاط القوة والضعف للمنافسين.', dueDate: '12 مايو 2026', priority: 'medium', type: 'normal', status: 'done', employeeEmail: userEmail },
         { id: uid(), title: 'تجهيز ملفات الطباعة للوحات', description: 'التأكد من جودة الصور وتنسيق CMYK.', dueDate: '12 مايو 2026', priority: 'high', type: 'normal', status: 'done', employeeEmail: userEmail },
-        { id: uid(), title: 'تنسيق بروفايل الشركة الجديد', description: 'تحديث سابقة الأعمال وإضافة المشاريع الأخيرة.', dueDate: '12 مايو 2026', priority: 'medium', type: 'normal', status: 'done', employeeEmail: userEmail }
+        { id: uid(), title: 'تنسيق بروفايل الشركة الجديد', description: 'تحديث سابقة الأعمال وإضافة المشاريع الأخيرة.', dueDate: '12 مايو 2026', priority: 'medium', type: 'normal', status: 'done', employeeEmail: userEmail },
+        { id: uid(), title: 'ضبط إعدادات الاستضافة للموقع الجديد', description: 'نقل الملفات وتفعيل شهادة الأمان SSL.', dueDate: '12 مايو 2026', priority: 'high', type: 'normal', status: 'done', employeeEmail: userEmail },
+
+        // مهام 11 مايو
+        { id: uid(), title: 'بحث عن اتجاهات الموشن جرافيك', description: 'جمع مراجع بصرية للأعمال القادمة.', dueDate: '11 مايو 2026', priority: 'low', type: 'normal', status: 'done', employeeEmail: userEmail },
+        { id: uid(), title: 'تحديث مكتبة الأيقونات الخاصة بالوكالة', description: 'إضافة أيقونات جديدة متوافقة مع الهوية البصرية.', dueDate: '11 مايو 2026', priority: 'medium', type: 'normal', status: 'done', employeeEmail: userEmail },
+        { id: uid(), title: 'اختبار تجربة المستخدم لصفحة الطلبات', description: 'رصد أي عوائق قد تواجه العميل أثناء عملية الشراء.', dueDate: '11 مايو 2026', priority: 'high', type: 'normal', status: 'done', employeeEmail: userEmail },
+
+        // مهام قادمة (16 مايو)
+        { id: uid(), title: 'تجهيز عرض تقديمي للعميل الجديد', description: 'شرح فكرة الشعار والهوية البصرية المقترحة.', dueDate: '16 مايو 2026', priority: 'high', type: 'normal', status: 'not_started', employeeEmail: userEmail },
+        { id: uid(), title: 'بدء تنفيذ الرسوم التوضيحية للموقع', description: 'رسم 5 أشكال توضيحية لصفحة المميزات.', dueDate: '16 مايو 2026', priority: 'medium', type: 'normal', status: 'not_started', employeeEmail: userEmail },
+        { id: uid(), title: 'تنسيق اجتماع مراجعة الأسبوع', description: 'حجز القاعة وإرسال جدول الأعمال للفريق.', dueDate: '16 مايو 2026', priority: 'low', type: 'normal', status: 'not_started', employeeEmail: userEmail }
     ];
 
     saveTasks(tasks);
@@ -209,11 +232,11 @@ function openApp() {
     document.getElementById('loginPage').classList.add('hidden');
     document.getElementById('appPage').classList.remove('hidden');
 
-    document.getElementById('userEmailView').innerText = currentUser.email;
-    document.getElementById('sidebarEmployeeName').innerText = currentUser.name;
-    document.getElementById('dashboardEmployeeName').innerText = currentUser.name;
-    document.getElementById('todayDateView').innerText = new Date().toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-    document.getElementById('todayDateView2').innerText = new Date().toLocaleDateString('ar-EG');
+    if (document.getElementById('userEmailView')) document.getElementById('userEmailView').innerText = currentUser.email;
+    if (document.getElementById('sidebarEmployeeName')) document.getElementById('sidebarEmployeeName').innerText = currentUser.name;
+    if (document.getElementById('dashboardEmployeeName')) document.getElementById('dashboardEmployeeName').innerText = currentUser.name;
+    if (document.getElementById('todayDateView')) document.getElementById('todayDateView').innerText = new Date().toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    if (document.getElementById('todayDateView2')) document.getElementById('todayDateView2').innerText = new Date().toLocaleDateString('ar-EG');
 
     buildYearSelect();
     switchView('dashboard');

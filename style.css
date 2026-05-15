@@ -14,9 +14,28 @@ body {
 }
 
 .glass {
-    background: rgba(255, 255, 255, .8);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: rgba(246, 240, 250, 0.8);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(96, 49, 125, 0.1);
+}
+
+.sidebar-bg {
+    background: linear-gradient(180deg, #3f1d55 0%, #1e1230 100%);
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-bg h2, .sidebar-bg h3, .sidebar-bg span, .sidebar-bg p:not(.text-slate-400) {
+    color: #ffffff !important;
+}
+
+.sidebar-bg .text-slate-400 {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.sidebar-bg .bg-slate-50\/50 {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
 .card-hover {
@@ -58,13 +77,30 @@ body {
 }
 
 .nav-link.active {
-    background: #f5f3ff;
-    color: #60317d;
-    border-right: 4px solid #60317d;
+    background: rgba(255, 255, 255, 0.1);
+    color: #f5b642 !important;
+    border-right: 4px solid #f5b642;
+    box-shadow: none;
+}
+
+.nav-link.active:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #f5b642 !important;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.nav-link:not(.active):hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff !important;
+    transform: translateX(-5px);
 }
 
 .nav-link.active i {
     transform: scale(1.1);
+    color: #f5b642;
 }
 
 input,
