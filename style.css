@@ -1,0 +1,90 @@
+/* Style.css for Purple Art Agency Portal */
+* {
+    scroll-behavior: smooth;
+    font-family: 'Cairo', sans-serif;
+}
+
+.font-outfit {
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background: #fbfaff;
+    color: #1e1230;
+}
+
+.glass {
+    background: rgba(255, 255, 255, .8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.card-hover {
+    transition: all .3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(96, 49, 125, .08);
+}
+
+.custom-scroll::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+    background: #e2d5ec;
+    border-radius: 99px;
+    transition: all 0.3s;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+    background: #60317d;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.modal-backdrop {
+    background: rgba(15, 10, 25, .4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.nav-link.active {
+    background: #f5f3ff;
+    color: #60317d;
+    border-right: 4px solid #60317d;
+}
+
+.nav-link.active i {
+    transform: scale(1.1);
+}
+
+input,
+textarea,
+select {
+    transition: all .2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #60317d;
+    box-shadow: 0 0 0 4px rgba(96, 49, 125, .1);
+}
+
+.app-view {
+    display: none;
+}
+
+.app-view.active {
+    display: block;
+    width: 100%;
+}
